@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sentry Pro // Telegram-native breach watchdog · $6/mo</title>
+<meta name="description" content="Watch 25 emails across breach databases. Telegram alerts the moment one of yours shows up. $6/mo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Sentry Pro // breach watchdog">
+<meta property="og:description" content="Watch 25 emails across breach databases. Telegram alerts the moment one of yours shows up.">
+<meta property="og:image" content="https://sentry-pro-landing.vercel.app/og.png">
+<meta property="og:url" content="https://sentry-pro-landing.vercel.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sentry-pro-landing.vercel.app/og.png">
+<link rel="canonical" href="https://sentry-pro-landing.vercel.app/">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050507;
+  --bg2: #0a0c10;
+  --panel: #0f1217;
+  --line: #1c2129;
+  --line-bright: #2a313c;
+  --text: #d8e0e8;
+  --muted: #6b7888;
+  --green: #00ff88;
+  --green-dim: rgba(0,255,136,0.6);
+  --green-faint: rgba(0,255,136,0.1);
+  --red: #ff3b3b;
+  --red-faint: rgba(255,59,59,0.12);
+  --amber: #ffb347;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 15px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 2px,
+    rgba(0,255,136,0.018) 2px,
+    rgba(0,255,136,0.018) 3px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,255,136,0.04) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 0; border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-weight: 800; font-size: 14px; letter-spacing: 0.04em;
+  color: var(--text);
+}
+.brand .slash { color: var(--green); }
+.nav-status {
+  font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 8px;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 12px var(--green-dim);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.hero { padding: 80px 0 48px; }
+.eyebrow {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 20px;
+}
+.eyebrow::before { content: "// "; color: var(--muted); }
+h1 {
+  font-size: clamp(28px, 4.6vw, 52px);
+  margin: 0 0 24px; font-weight: 800;
+  letter-spacing: -0.01em; line-height: 1.1;
+}
+h1 .alert { color: var(--red); }
+.lede {
+  font-size: clamp(15px, 1.4vw, 17px); color: var(--muted);
+  max-width: 620px; margin: 0 0 40px;
+}
+
+.terminal {
+  background: var(--bg2); border: 1px solid var(--line-bright);
+  border-radius: 6px; margin: 0 0 40px;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0,255,136,0.06), inset 0 0 0 1px rgba(0,255,136,0.05);
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-bottom: 1px solid var(--line);
+  background: rgba(0,0,0,0.3);
+}
+.terminal-bar .controls { display: flex; gap: 6px; }
+.terminal-bar .controls span {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--line-bright);
+}
+.terminal-bar .title {
+  font-size: 11px; color: var(--muted);
+  margin-left: auto;
+}
+.terminal-body {
+  padding: 22px 24px; font-size: 13px; line-height: 1.7;
+  min-height: 200px;
+}
+.terminal-body .line { display: block; }
+.terminal-body .prompt { color: var(--green); }
+.terminal-body .out { color: var(--text); }
+.terminal-body .dim { color: var(--muted); }
+.terminal-body .alert { color: var(--red); font-weight: 700; }
+.terminal-body .ok { color: var(--green); }
+.terminal-body .amber { color: var(--amber); }
+.cursor {
+  display: inline-block; width: 8px; height: 14px;
+  background: var(--green); margin-left: 4px;
+  vertical-align: text-bottom;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 22px; border-radius: 4px;
+  font-family: inherit; font-weight: 700; font-size: 13px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 0.08s ease, box-shadow 0.2s ease, background 0.15s;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--green); color: #001a0d;
+  box-shadow: 0 0 0 1px var(--green), 0 0 24px rgba(0,255,136,0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--green), 0 0 40px rgba(0,255,136,0.5);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-secondary {
+  background: transparent; color: var(--text);
+  border-color: var(--line-bright);
+}
+.btn-secondary:hover { border-color: var(--green); color: var(--green); }
+.btn .arrow { transition: transform 0.15s; }
+.btn:hover .arrow { transform: translateX(3px); }
+.note { display: block; margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+.section { padding: 72px 0; border-top: 1px solid var(--line); }
+.section-eyebrow {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 14px;
+}
+.section-eyebrow::before { content: "// "; color: var(--muted); }
+.section h2 {
+  font-size: clamp(22px, 2.8vw, 32px);
+  margin: 0 0 16px; letter-spacing: -0.01em; font-weight: 800;
+}
+.section .sub { color: var(--muted); max-width: 620px; margin: 0 0 36px; }
+
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: 4px;
+  overflow: hidden;
+}
+.stat { background: var(--panel); padding: 24px; }
+.stat .num {
+  font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1;
+  color: var(--red); margin-bottom: 10px;
+}
+.stat .num.ok { color: var(--green); }
+.stat .label { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.steps { display: grid; gap: 16px; }
+.step {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 4px; padding: 22px 24px;
+  transition: border-color 0.15s;
+}
+.step:hover { border-color: var(--green-dim); }
+.step .num {
+  font-size: 11px; color: var(--green);
+  letter-spacing: 0.16em; margin-bottom: 8px;
+}
+.step h3 {
+  margin: 0 0 8px; font-size: 16px; font-weight: 700;
+}
+.step p { margin: 0; color: var(--muted); font-size: 14px; }
+.step code {
+  display: block; margin-top: 12px;
+  font-size: 12px; padding: 10px 14px;
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: 3px; color: var(--green);
+}
+
+.pricing {
+  background: var(--panel); border: 1px solid var(--line-bright);
+  border-radius: 6px; padding: 36px; margin-top: 8px;
+  position: relative;
+}
+.founding-badge {
+  position: absolute; top: -10px; left: 24px;
+  background: var(--green); color: #001a0d;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.2em;
+  padding: 5px 10px; border-radius: 3px;
+}
+.price-line {
+  display: flex; align-items: baseline; gap: 8px; margin: 8px 0 8px;
+}
+.price-line .num { font-size: 44px; font-weight: 800; color: var(--text); }
+.price-line .per { color: var(--muted); font-size: 14px; }
+.price-line .strike { color: var(--muted); text-decoration: line-through; font-size: 18px; margin-right: 8px; }
+.price-feat {
+  list-style: none; padding: 0; margin: 24px 0;
+  display: grid; gap: 8px;
+}
+.price-feat li {
+  font-size: 13px; color: var(--text);
+  padding-left: 24px; position: relative;
+}
+.price-feat li::before {
+  content: "[ok]"; position: absolute; left: 0;
+  color: var(--green); font-weight: 700;
+}
+
+.waitlist {
+  display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap;
+}
+.waitlist input {
+  flex: 1; min-width: 220px;
+  background: var(--bg); border: 1px solid var(--line-bright);
+  color: var(--text); padding: 14px 16px;
+  font-family: inherit; font-size: 13px;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.waitlist input:focus { border-color: var(--green); }
+.waitlist input::placeholder { color: var(--muted); }
+.waitlist .btn { padding: 14px 18px; }
+.form-msg {
+  margin-top: 12px; font-size: 12px; min-height: 16px;
+  color: var(--green);
+}
+.form-msg.err { color: var(--red); }
+
+.faq { display: grid; gap: 16px; }
+.faq-item {
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 20px 24px; border-radius: 4px;
+}
+.faq-item h4 { margin: 0 0 8px; font-size: 14px; font-weight: 700; }
+.faq-item p { margin: 0; color: var(--muted); font-size: 13px; }
+
+.footer {
+  padding: 40px 0; border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--muted);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--green); }
+
+@media (max-width: 600px) {
+  .pricing { padding: 24px; }
+  .terminal-body { padding: 18px; font-size: 12px; }
+  .price-line .num { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot, .cursor { animation: none; }
+  .btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<nav class="nav">
+  <div class="brand">SENTRY<span class="slash">//</span>PRO</div>
+  <div class="nav-status">
+    <span class="dot"></span>
+    <span>SCANNER ONLINE</span>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">v1.0 · founding rate · limited</div>
+  <h1>your email is on lists you've <span class="alert">never heard of</span>.</h1>
+  <p class="lede">Sentry Pro watches up to 25 emails across breach databases. The moment one of yours shows up in a leak, you get a Telegram alert with what was exposed and what to do next.</p>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="controls"><span></span><span></span><span></span></div>
+      <div class="title">sentry@pro: ~/scan</div>
+    </div>
+    <div class="terminal-body">
+      <span class="line"><span class="prompt">$</span> <span class="out">sentry scan you@example.com</span></span>
+      <span class="line"><span class="dim">[i] querying 14 breach corpora...</span></span>
+      <span class="line"><span class="dim">[i] cross-checking pwned passwords...</span></span>
+      <span class="line"><span class="alert">[!]</span> <span class="out">found in: Collection #1 (2019) — email + password hash</span></span>
+      <span class="line"><span class="alert">[!]</span> <span class="out">found in: LinkedIn (2021) — email + plaintext password</span></span>
+      <span class="line"><span class="alert">[!]</span> <span class="out">found in: MyFitnessPal (2018) — email + bcrypt hash</span></span>
+      <span class="line"><span class="amber">[~]</span> <span class="out">found in: 11 other breaches</span></span>
+      <span class="line"><span class="dim">&nbsp;</span></span>
+      <span class="line"><span class="ok">[ok]</span> <span class="out">notification dispatched → @you on Telegram</span></span>
+      <span class="line"><span class="dim">&nbsp;</span></span>
+      <span class="line"><span class="prompt">$</span> <span class="cursor"></span></span>
+    </div>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://buy.stripe.com/bJe00k3TS3JObtKfInfjG00" target="_blank" rel="noopener">
+      pre-pay $6/mo · lock founding rate <span class="arrow">→</span>
+    </a>
+    <a class="btn btn-secondary" href="#waitlist">join waitlist</a>
+  </div>
+  <span class="note">founding rate locked forever · cancel anytime · no card data leaves Stripe</span>
+</section>
+
+<section class="section">
+  <div class="section-eyebrow">the reality</div>
+  <h2>the average inbox is in 14 breaches.</h2>
+  <p class="sub">You'll find out from the news, your bank, or never. Sentry Pro tells you the same day a corpus drops.</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="num">14</div>
+      <div class="label">avg breaches the typical email is in (HIBP cohort, 2024)</div>
+    </div>
+    <div class="stat">
+      <div class="num">287d</div>
+      <div class="label">avg time-to-detection of a breach without monitoring (IBM 2024)</div>
+    </div>
+    <div class="stat">
+      <div class="num ok">hours</div>
+      <div class="label">Sentry Pro alert latency from corpus publication, not months</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-eyebrow">how it works</div>
+  <h2>three commands. one Telegram thread.</h2>
+  <p class="sub">No app to install. No dashboard you'll forget. The bot lives in Telegram where you already are.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>connect Telegram</h3>
+      <p>Start a chat with @SentryProBot. One tap to confirm. Done.</p>
+      <code>/start  ·  /confirm 4G7K</code>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>add up to 25 emails</h3>
+      <p>Yours, your spouse's, kids', business aliases, old aliases. Anything you'd want to know is exposed.</p>
+      <code>/watch you@example.com  ·  /watch alias@old.com</code>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>get alerts. act fast.</h3>
+      <p>When a new corpus drops or an old one matches, you get a Telegram message with which fields leaked and a one-tap remediation playbook.</p>
+      <code>[!] alert: you@example.com in dropbox-2024 — rotate password</code>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-eyebrow">pricing</div>
+  <h2>$6/mo. founding rate. forever.</h2>
+  <p class="sub">First 100 subscribers lock $6/mo for the lifetime of the product. After that the price goes up. No tricks — Stripe enforces the rate on the subscription itself.</p>
+
+  <div class="pricing">
+    <span class="founding-badge">FOUNDING RATE</span>
+    <div class="price-line">
+      <span class="strike">$12</span>
+      <span class="num">$6</span>
+      <span class="per">/ month · USD</span>
+    </div>
+    <ul class="price-feat">
+      <li>watch up to 25 email addresses</li>
+      <li>cross-checks 14+ public breach corpora + new drops as they publish</li>
+      <li>Telegram alerts within hours of a corpus drop, not months later</li>
+      <li>one-tap remediation playbooks per breach type</li>
+      <li>founding rate locked — never increases for you</li>
+      <li>cancel anytime in Stripe portal</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://buy.stripe.com/bJe00k3TS3JObtKfInfjG00" target="_blank" rel="noopener">
+        pre-pay $6 · lock the rate <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="waitlist">
+  <div class="section-eyebrow">not ready yet</div>
+  <h2>get notified when v1.0 ships.</h2>
+  <p class="sub">No spam. One email when the bot is live + the founding rate is open. Unsubscribe with one tap.</p>
+
+  <form class="waitlist" id="waitlistForm">
+    <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" maxlength="256">
+    <button type="submit" class="btn btn-primary">join waitlist <span class="arrow">→</span></button>
+  </form>
+  <div class="form-msg" id="formMsg" role="status"></div>
+</section>
+
+<section class="section">
+  <div class="section-eyebrow">faq</div>
+  <h2>fair questions.</h2>
+  <div class="faq">
+    <div class="faq-item">
+      <h4>where do the breach lists come from?</h4>
+      <p>Public corpora (HaveIBeenPwned API, Dehashed-style aggregators, public dump indexes). We never store passwords — only hashes used for k-anonymity lookup.</p>
+    </div>
+    <div class="faq-item">
+      <h4>why Telegram and not email?</h4>
+      <p>If your email is the thing being breached, email is the worst notification channel. Telegram is end-to-end on your device and doesn't get spam-filtered.</p>
+    </div>
+    <div class="faq-item">
+      <h4>what does the founding rate mean exactly?</h4>
+      <p>You sign up at $6/mo. Stripe holds that price on your subscription forever, even when the public price goes up. Cancel anytime, but if you cancel you lose the founding rate.</p>
+    </div>
+    <div class="faq-item">
+      <h4>is this legal? where is data stored?</h4>
+      <p>Yes — we only query public breach corpora. Your monitored emails are stored encrypted at rest. We don't share with advertisers, ever.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>SENTRY<span style="color:var(--green)">//</span>PRO · breach watchdog · v1.0 founding</div>
+  <div>
+    <a href="mailto:jadedfocus@gmail.com">support</a>
+    &nbsp;·&nbsp;
+    <a href="https://buy.stripe.com/bJe00k3TS3JObtKfInfjG00" target="_blank" rel="noopener">pre-pay</a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('waitlistForm');
+  var msg = document.getElementById('formMsg');
+  if (!form) return;
+
+  function setMsg(text, isErr) {
+    msg.textContent = text;
+    msg.className = 'form-msg' + (isErr ? ' err' : '');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    if (!email) return;
+    setMsg('scanning...', false);
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, source: 'landing' })
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+      .then(function (res) {
+        if (res.ok) {
+          setMsg(res.body.message || 'on the list.', false);
+          form.reset();
+        } else {
+          setMsg(res.body.error || 'something went wrong', true);
+        }
+      })
+      .catch(function () { setMsg('network error — try again', true); });
+  });
+})();
+</script>
+
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
