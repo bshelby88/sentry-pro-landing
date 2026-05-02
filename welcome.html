@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sentry Pro // Activate</title>
+<meta name="description" content="Link your Telegram to start watching for breaches.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050507;
+  --bg2: #0a0c10;
+  --panel: #0f1217;
+  --line: #1c2129;
+  --line-bright: #2a313c;
+  --text: #d8e0e8;
+  --muted: #6b7888;
+  --green: #00ff88;
+  --green-dim: rgba(0,255,136,0.6);
+  --green-faint: rgba(0,255,136,0.1);
+  --red: #ff3b3b;
+  --red-faint: rgba(255,59,59,0.12);
+  --amber: #ffb347;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 15px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 2px,
+    rgba(0,255,136,0.018) 2px,
+    rgba(0,255,136,0.018) 3px
+  );
+  pointer-events: none; z-index: 1;
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,255,136,0.04) 0%, transparent 50%);
+  pointer-events: none; z-index: 0;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 0; border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 800; font-size: 14px; letter-spacing: 0.04em; color: var(--text); text-decoration: none; }
+.brand .slash { color: var(--green); }
+.nav-status {
+  font-size: 11px; color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-status .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 12px var(--green-dim);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+main {
+  padding: 64px 0 96px;
+}
+
+.tag {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--green); border: 1px solid var(--green-faint);
+  padding: 4px 10px; display: inline-block; margin-bottom: 24px;
+  background: rgba(0,255,136,0.04);
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 1rem + 4vw, 3.2rem);
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+h1 .accent { color: var(--green); }
+
+.lede {
+  color: var(--muted); margin: 0 0 36px; font-size: 15px;
+}
+
+.terminal {
+  background: var(--panel);
+  border: 1px solid var(--line-bright);
+  margin: 32px 0;
+  position: relative;
+}
+.terminal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; border-bottom: 1px solid var(--line);
+  font-size: 11px; color: var(--muted); letter-spacing: 0.05em;
+}
+.terminal-header .dots { display: flex; gap: 6px; }
+.terminal-header .dots span {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--line-bright);
+}
+.terminal-body { padding: 20px; }
+.terminal-body .line { margin: 0 0 6px; font-size: 13px; }
+.terminal-body .line.muted { color: var(--muted); }
+.terminal-body .line.ok::before { content: "[ok] "; color: var(--green); }
+.terminal-body .line.err::before { content: "[err] "; color: var(--red); }
+.terminal-body .line.info::before { content: "$ "; color: var(--green); }
+.terminal-body code { color: var(--green); }
+
+.cta-row { margin: 32px 0 24px; }
+.btn {
+  display: inline-block;
+  padding: 14px 22px;
+  background: var(--green); color: #000;
+  font-weight: 700; letter-spacing: 0.04em;
+  text-decoration: none; border: 1px solid var(--green);
+  font-size: 14px;
+  transition: filter .15s ease, transform .15s ease;
+}
+.btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+.btn-ghost {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--line-bright); margin-left: 8px;
+}
+.btn-ghost:hover { border-color: var(--green); color: var(--green); }
+
+.steps { margin: 32px 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li {
+  counter-increment: step;
+  padding: 12px 0 12px 36px; position: relative;
+  border-top: 1px dashed var(--line);
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute; left: 0; top: 12px;
+  color: var(--green); font-weight: 700; font-size: 12px;
+}
+.steps li:last-child { border-bottom: 1px dashed var(--line); }
+
+.fallback {
+  margin-top: 32px; font-size: 12px; color: var(--muted);
+  word-break: break-all;
+}
+.fallback a { color: var(--green); text-decoration: none; }
+.fallback a:hover { text-decoration: underline; }
+
+.error-box {
+  border: 1px solid var(--red); background: var(--red-faint);
+  padding: 16px; margin: 24px 0; font-size: 13px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  font-size: 11px; color: var(--muted);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+}
+
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="nav">
+    <a href="/" class="brand">SENTRY<span class="slash">/</span>PRO</a>
+    <span class="nav-status"><span class="dot"></span>linking</span>
+  </header>
+
+  <main>
+    <span class="tag">activation</span>
+    <h1>Payment <span class="accent">received.</span><br>One step left.</h1>
+    <p class="lede">Open the Telegram bot to bind your subscription. Sentry Pro can't watch your inboxes until your account is linked.</p>
+
+    <div class="terminal" id="terminal">
+      <div class="terminal-header">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <span>activation.log</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <p class="line info">resolving session...</p>
+      </div>
+    </div>
+
+    <div id="success" hidden>
+      <div class="cta-row">
+        <a id="deep-link" class="btn" href="#" rel="noopener noreferrer">▶ Open Sentry Pro in Telegram</a>
+        <a href="/" class="btn btn-ghost">← back to landing</a>
+      </div>
+
+      <ol class="steps">
+        <li>Click the green button. Telegram opens with the bot pre-selected.</li>
+        <li>Hit <strong>Start</strong> in Telegram. Your subscription binds automatically.</li>
+        <li>Use <code>/watch you@example.com</code> to add an inbox to monitor.</li>
+        <li>Repeat for up to 25 emails. Alerts arrive the moment any of them appear in a leak.</li>
+      </ol>
+
+      <p class="fallback">
+        Button not working? Open this link directly: <a id="deep-link-text" href="#" rel="noopener noreferrer"></a>
+      </p>
+    </div>
+
+    <div id="error" class="error-box" hidden>
+      <strong>Activation failed.</strong>
+      <p id="error-msg" style="margin: 8px 0 0;"></p>
+      <p style="margin: 12px 0 0;">If you just paid, refresh in a few seconds. The Stripe webhook usually arrives within 10s of checkout. Otherwise, contact <a href="mailto:jadedfocus@gmail.com" style="color: var(--green);">jadedfocus@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>SENTRY/PRO · breach watchdog</span>
+    <span>activation.v1</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Bot API base URL. Override via <meta name="bot-api" content="...">.
+  var DEFAULT_BOT_API = "https://sentry-pro-bot.fly.dev";
+  var override = document.querySelector('meta[name="bot-api"]');
+  var BOT_API = (override && override.getAttribute("content")) || DEFAULT_BOT_API;
+
+  var body = document.getElementById("terminal-body");
+  var successEl = document.getElementById("success");
+  var errorEl = document.getElementById("error");
+  var errorMsg = document.getElementById("error-msg");
+  var deepLink = document.getElementById("deep-link");
+  var deepLinkText = document.getElementById("deep-link-text");
+
+  function log(text, kind) {
+    var p = document.createElement("p");
+    p.className = "line" + (kind ? " " + kind : "");
+    p.textContent = text;
+    body.appendChild(p);
+  }
+
+  function getSessionId() {
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      return qs.get("session_id");
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function showError(msg) {
+    log(msg, "err");
+    errorMsg.textContent = msg;
+    errorEl.hidden = false;
+  }
+
+  async function activate() {
+    var sessionId = getSessionId();
+    if (!sessionId) {
+      showError("missing session_id in URL. did you arrive here from Stripe checkout?");
+      return;
+    }
+    log("session_id=" + sessionId.slice(0, 18) + "...", "muted");
+    log("contacting activation API...", "info");
+
+    try {
+      var url = BOT_API.replace(/\/$/, "") + "/api/activation?session_id=" + encodeURIComponent(sessionId);
+      var resp = await fetch(url, {
+        method: "GET",
+        headers: { "Accept": "application/json" }
+      });
+      if (!resp.ok) {
+        var detail = "HTTP " + resp.status;
+        try {
+          var errJson = await resp.json();
+          if (errJson && errJson.detail) detail = errJson.detail;
+        } catch (_) {}
+        showError("activation API rejected request: " + detail);
+        return;
+      }
+      var json = await resp.json();
+      if (!json || !json.data || !json.data.deep_link) {
+        showError("activation API returned malformed response");
+        return;
+      }
+      var data = json.data;
+      log("subscription verified: " + (data.email || "unknown"), "ok");
+      log("plan_status=" + data.plan_status, "ok");
+      log("deep link minted", "ok");
+
+      deepLink.href = data.deep_link;
+      deepLinkText.href = data.deep_link;
+      deepLinkText.textContent = data.deep_link;
+      successEl.hidden = false;
+    } catch (err) {
+      showError("network error contacting activation API");
+    }
+  }
+
+  activate();
+})();
+</script>
+
+</body>
+</html>
